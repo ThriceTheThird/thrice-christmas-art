@@ -428,10 +428,11 @@ var css =
 /* ---------- Snow pile along the bottom (kept in this overlay's own browser storage) ----------
    WizeBot shows one run at a time and a newer run replaces the stage, so every run draws the
    saved pile again at its start. !snow flakes and !canerain candy crumbs add to it; mode "plow" clears it. */
-var PILE_ON     = false;        // false = no pile at all
+var PILE_ON     = true;        // false = no pile at all
 var PILE_KEY    = "xmPile.v1";
 var PILE_COLS   = 96;          // columns across the screen
-var PILE_MAX    = 30;          // tallest the pile gets, px at 1920 wide (x1.33 on the 2560 canvas = 40 px; Stream Avatars are about 100-110 px tall)
+var PILE_MAX    = 90;          // tallest the pile gets, px at 1920 wide (Stream Avatars are about 100-110 px tall)
+var PILE_AUTO   = 72;          // when the tallest spot reaches this (px at 1920), the snowplow comes by itself at the end of the run
 var PILE_SNOW   = 2.0;         // how much one average snowflake adds (px at 1920, spread over a few columns)
 var PILE_DUST   = 0.35;        // how much one candy crumb adds
 var PILE_SPECKS = 500;         // most candy specks kept in the snow (oldest dropped first)
@@ -1046,7 +1047,8 @@ function plowSound(t, T) {
     o.connect(og); og.connect(bus); o.start(t + d); o.stop(t + d + 0.2);
   });
 }
-function runPlow() {
+function pileTop() { var m = 0; if (pile) pile.h.forEach(function (v) { if (v > m) m = v; }); return m; }
+function runPlow(auto) {
   var T = 6.5, pw = Math.round((ART.plow ? 230 : 170) * S), ph = Math.round(pw * (ART.plow ? picH("plow", 100) / 100 : 0.62));
   var from = -pw, to = W + pw * 1.6;
   if (PILE_ON && !pile) pile = pileLoad();
@@ -1055,7 +1057,7 @@ function runPlow() {
   try { if (had > 0) window.localStorage.setItem(PILE_KEY + ".backup", window.localStorage.getItem(PILE_KEY) || ""); } catch (e) {}
   stage('<div id="xmBerm" style="position:absolute;left:0;bottom:0;width:0;height:0;border-radius:50% 50% 12% 12%;background:radial-gradient(circle at 40% 30%,#fff,#e6f0fa 65%,#c9daec);will-change:transform"></div>' +
         '<div id="xmPlow" style="position:absolute;left:0;bottom:' + Math.round(2 * S) + 'px;width:' + pw + 'px;height:' + ph + 'px;line-height:0;will-change:transform">' + plowSvg(pw, ph) + '</div>' +
-        '<div class="xm-sub" id="xmSub" style="top:10%;font-size:' + Math.round(52 * S) + 'px">' + esc(viewerName) + (had > 0 ? ' called the snowplow!' : ' called the snowplow (nothing to plow yet)') + '</div>');
+        '<div class="xm-sub" id="xmSub" style="top:10%;font-size:' + Math.round(52 * S) + 'px">' + (auto ? 'The snow got too deep, here comes the snowplow!' : esc(viewerName) + (had > 0 ? ' called the snowplow!' : ' called the snowplow (nothing to plow yet)')) + '</div>');
   setTimeout(function () { document.getElementById("xmSub").classList.add("show"); }, 150);
   setTimeout(function () { document.getElementById("xmSub").classList.remove("show"); }, 4600);
   plowSound(now(), T);
@@ -1086,7 +1088,16 @@ function runPlow() {
 
 var holdMs = MODE === "plow" ? runPlow() : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "snowball" ? runSnowball() : runSleigh(false);
 // the pile fades out just before WizeBot clears the screen (the next run draws it again from storage)
-setTimeout(function () { pileSave(); if (pileEl) { pileEl.style.transition = "opacity .5s"; pileEl.style.opacity = 0; } }, Math.max(0, holdMs - 600));
-setTimeout(function () { if (typeof setRefresh === "function") setRefresh(); }, holdMs);
+function finishRun(ms) {
+  setTimeout(function () { pileSave(); if (pileEl) { pileEl.style.transition = "opacity .5s"; pileEl.style.opacity = 0; } }, Math.max(0, ms - 600));
+  setTimeout(function () { if (typeof setRefresh === "function") setRefresh(); }, ms);
+}
+if (PILE_ON && MODE !== "plow") {
+  // too deep at the end of this run? the snowplow drives through before the screen clears
+  setTimeout(function () {
+    if (window.__xmRun !== myRun) return;
+    if (pileTop() >= PILE_AUTO) finishRun(runPlow(true)); else finishRun(600);
+  }, Math.max(0, holdMs - 600));
+} else finishRun(holdMs);
 
 })();
