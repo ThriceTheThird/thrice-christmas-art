@@ -617,7 +617,7 @@ function runSnowball() {
         '<div class="xm-sub" id="xmSub" style="top:60%;font-size:' + Math.round(46 * S) + 'px;color:#e7f5ff;-webkit-text-stroke-color:#1a3f66;text-shadow:0 4px 0 #1a3f66">' + esc(viewerName) + ' got you!</div>');
   var ball = document.getElementById("xmBall"), splat = document.getElementById("xmSplat");
   // aim at the webcam box (CAM, top of the script); the splat is sized to cover the cam
-  var hx = CAM.x * W, hy = CAM.y * H, sw = CAM.w * W * 1.4;
+  var hx = CAM.x * W, hy = CAM.y * H, sw = CAM.w * W * 1.1;   // 1.4 was a bit big (Thrice 2026-12-08)
   splat.style.left = hx + "px"; splat.style.top = hy + "px"; splat.style.width = sw + "px"; splat.style.height = (sw * 7 / 9) + "px";
   var subEl = document.getElementById("xmSub");
   subEl.style.top = Math.min(H * 0.9, (CAM.y + CAM.h / 2) * H + 20 * S) + "px";
