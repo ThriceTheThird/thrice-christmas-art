@@ -430,7 +430,7 @@ var css =
 /* ---------- Snow pile along the bottom (kept in this overlay's own browser storage) ----------
    WizeBot shows one run at a time and a newer run replaces the stage, so every run draws the
    saved pile again at its start. !snow flakes and !canerain candy crumbs add to it; mode "plow" clears it. */
-var PILE_ON     = true;        // false = no pile at all
+var PILE_ON     = false;       // false = no pile here: the always-on snowpile/snowpile.html page owns the pile now
 var PILE_KEY    = "xmPile.v1";
 var PILE_COLS   = 96;          // columns across the screen
 var PILE_MAX    = 90;          // tallest the pile gets, px at 1920 wide (Stream Avatars are about 100-110 px tall)
@@ -1116,7 +1116,7 @@ function runPlow(auto) {
   return (T + 1.2) * 1000;
 }
 
-var holdMs = MODE === "plow" ? runPlow() : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "snowball" ? runSnowball() : runSleigh(false);
+var holdMs = MODE === "plow" ? (PILE_ON ? runPlow() : 100) : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "snowball" ? runSnowball() : runSleigh(false);
 // the pile fades out just before WizeBot clears the screen (the next run draws it again from storage)
 function finishRun(ms) {
   setTimeout(function () { pileSave(); }, Math.max(0, ms - 600));
