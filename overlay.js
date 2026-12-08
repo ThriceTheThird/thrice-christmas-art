@@ -420,6 +420,8 @@ var css =
   '@keyframes xm-splat{to{transform:translate(-50%,-50%) scale(1);opacity:1}}' +
   '@keyframes xm-melt{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(-50%,-38%) scale(1.04,1.18);opacity:0}}' +
   '@keyframes xm-pilein{from{opacity:0}to{opacity:1}}' +
+  '@keyframes xm-puff{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--px),var(--py)) scale(.3);opacity:0}}' +
+  '@keyframes xm-twinkle{0%,100%{opacity:.35;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}' +
   '.xm-beacon{animation:xm-pulse .35s ease-in-out infinite alternate}' +
   '.xm-wheel{transform-box:fill-box;transform-origin:50% 50%;animation:xm-spin .5s linear infinite}' +
   '@keyframes xm-spin{to{transform:rotate(360deg)}}' +
@@ -433,7 +435,7 @@ var PILE_KEY    = "xmPile.v1";
 var PILE_COLS   = 96;          // columns across the screen
 var PILE_MAX    = 90;          // tallest the pile gets, px at 1920 wide (Stream Avatars are about 100-110 px tall)
 var PILE_AUTO   = 72;          // when the tallest spot reaches this (px at 1920), the snowplow comes by itself at the end of the run
-var PILE_SNOW   = 2.0;         // how much one average snowflake adds (px at 1920, spread over a few columns)
+var PILE_SNOW   = 4.0;         // how much one average snowflake adds (px at 1920, spread over a few columns)
 var PILE_DUST   = 0.35;        // how much one candy crumb adds
 var PILE_SPECKS = 500;         // most candy specks kept in the snow (oldest dropped first)
 var SPECK_COLORS = ["#d6212b", "#ff8fa0", "#e8475c"];
@@ -507,8 +509,8 @@ function pileSvg() {
   pile.s.forEach(function (s, k) {
     var sx = s[0] * W, top = pileAt(sx) / S;
     if (top < 1.5) return;
-    var r = (1.4 + hash01(k, 7) * 1.6) * S;
-    specks += '<circle cx="' + sx.toFixed(1) + '" cy="' + y(Math.min(s[1], top - 1.2)) + '" r="' + r.toFixed(1) + '" fill="' + (SPECK_COLORS[s[2]] || SPECK_COLORS[0]) + '"/>';
+    var r = (2.6 + hash01(k, 7) * 2.6) * S, cy = +y(top - 0.6 - hash01(k, 3) * 3), c = SPECK_COLORS[s[2]] || SPECK_COLORS[0];
+    specks += '<g transform="translate(' + sx.toFixed(1) + ',' + cy.toFixed(1) + ')"><path d="M0,' + (-r).toFixed(1) + ' L' + (r * 0.28).toFixed(1) + ',' + (-r * 0.28).toFixed(1) + ' L' + r.toFixed(1) + ',0 L' + (r * 0.28).toFixed(1) + ',' + (r * 0.28).toFixed(1) + ' L0,' + r.toFixed(1) + ' L' + (-r * 0.28).toFixed(1) + ',' + (r * 0.28).toFixed(1) + ' L' + (-r).toFixed(1) + ',0 L' + (-r * 0.28).toFixed(1) + ',' + (-r * 0.28).toFixed(1) + ' Z" fill="' + c + '" style="transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 ' + (r * 0.9).toFixed(1) + 'px ' + c + ');animation:xm-twinkle ' + (1.2 + hash01(k, 5) * 1.6).toFixed(2) + 's ease-in-out ' + (-hash01(k, 9) * 3).toFixed(2) + 's infinite"/></g>';
   });
   return '<svg width="' + W + '" height="' + hs + '" viewBox="0 0 ' + W + ' ' + hs + '" style="display:block;overflow:visible">' +
     '<defs><linearGradient id="xmPileG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef5fc"/><stop offset="1" stop-color="#cfdeee"/></linearGradient></defs>' +
@@ -520,10 +522,19 @@ var stageEl;
 function stage(inner) {
   if (PILE_ON && !pile) pile = pileLoad();
   $(".screen_div").html(css + '<div class="xm-stage" id="xmStage">' +
-    (PILE_ON ? '<div id="xmPile" style="position:absolute;left:0;bottom:0;width:100%;line-height:0;filter:drop-shadow(0 ' + (-2 * S).toFixed(1) + 'px ' + (3 * S).toFixed(1) + 'px rgba(110,150,200,.35));animation:xm-pilein .5s ease-out"></div>' : '') +
     inner + '</div>');
   stageEl = document.getElementById("xmStage");
-  pileEl = document.getElementById("xmPile");
+  if (PILE_ON) {
+    // kept on document.body, outside WizeBot's screen box, so it stays up between commands
+    pileEl = document.getElementById("xmPile");
+    if (!pileEl) {
+      pileEl = document.createElement("div");
+      pileEl.id = "xmPile";
+      pileEl.style.cssText = "position:fixed;left:0;bottom:0;width:100%;line-height:0;pointer-events:none;z-index:1;filter:drop-shadow(0 " + (-2 * S).toFixed(1) + "px " + (3 * S).toFixed(1) + "px rgba(110,150,200,.35))";
+      document.body.appendChild(pileEl);
+    }
+    pileEl.style.transition = ""; pileEl.style.opacity = 1; pileEl.style.clipPath = "";
+  }
   pileRender();
 }
 // redraw + save the pile at most every 150 ms while things land in it
@@ -590,6 +601,18 @@ function runSleigh(slay) {
   return (T + 2.8) * 1000;
 }
 
+function snowPuff(x, y, sz) {      // a flake hits the snow: a tiny burst of white bits
+  if (!stageEl) return;
+  var n = 5 + Math.floor(Math.random() * 3), html = '';
+  for (var i = 0; i < n; i++) {
+    var a = Math.PI * (1.1 + 0.8 * i / (n - 1)) + rnd(-0.15, 0.15), d = sz * rnd(0.5, 0.9), r = Math.max(2, sz * rnd(0.08, 0.14));
+    html += '<div style="position:absolute;left:' + (x - r).toFixed(1) + 'px;top:' + (y - r).toFixed(1) + 'px;width:' + (2 * r).toFixed(1) + 'px;height:' + (2 * r).toFixed(1) + 'px;border-radius:50%;background:#fff;box-shadow:0 0 ' + (r * 2).toFixed(0) + 'px rgba(255,255,255,.9);--px:' + (Math.cos(a) * d).toFixed(1) + 'px;--py:' + (Math.sin(a) * d * 0.7).toFixed(1) + 'px;animation:xm-puff .55s ease-out forwards"></div>';
+  }
+  var box = document.createElement("div");
+  box.innerHTML = html;
+  stageEl.appendChild(box);
+  window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 700);
+}
 function runSnow() {
   var n = Math.round(90 * Math.min(1.5, S + 0.3));
   var out = '', fl = [];
@@ -600,15 +623,22 @@ function runSnow() {
   }
   stage(out + '<div class="xm-sub" id="xmSub" style="top:8%;font-size:' + Math.round(48 * S) + 'px">❄ ' + esc(viewerName) + ' made it snow ❄</div>');
   // each flake settles into the pile: it vanishes where it reaches the snow top and adds to it
-  var els = stageEl.querySelectorAll(".xm-flake");
-  fl.forEach(function (f, k) {
-    var x0 = f.left / 100 * W + f.sz / 2;
-    var p = Math.max(0.2, Math.min(1, (H * 1.05 - f.sz / 2 - pileAt(x0 + f.dx * 0.9)) / (H * 1.12)));
-    setTimeout(function () {
-      if (els[k]) els[k].style.visibility = "hidden";
-      pileAdd(x0 + f.dx * p, PILE_SNOW * (f.sz / S) / 36);
-    }, (f.delay + f.t * p) * 1000);
-  });
+  var els = [].slice.call(stageEl.querySelectorAll(".xm-flake")), left = els.length;
+  (function land() {
+    if (window.__xmRun !== myRun || !left) return;
+    els.forEach(function (el, k) {
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (r.height <= 0 || r.top < 0) return;
+      var cx = r.left + r.width / 2, ground = H - pileAt(cx);
+      if (r.top + r.height * 0.6 >= ground) {
+        el.style.visibility = "hidden"; els[k] = null; left--;
+        pileAdd(cx, PILE_SNOW * (fl[k].sz / S) / 36);
+        snowPuff(cx, ground, fl[k].sz);
+      }
+    });
+    requestAnimationFrame(land);
+  })();
   setTimeout(function () { document.getElementById("xmSub").classList.add("show"); }, 200);
   setTimeout(function () { document.getElementById("xmSub").classList.remove("show"); }, 4200);
   return 15500;
@@ -1089,7 +1119,7 @@ function runPlow(auto) {
 var holdMs = MODE === "plow" ? runPlow() : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "snowball" ? runSnowball() : runSleigh(false);
 // the pile fades out just before WizeBot clears the screen (the next run draws it again from storage)
 function finishRun(ms) {
-  setTimeout(function () { pileSave(); if (pileEl) { pileEl.style.transition = "opacity .5s"; pileEl.style.opacity = 0; } }, Math.max(0, ms - 600));
+  setTimeout(function () { pileSave(); }, Math.max(0, ms - 600));
   setTimeout(function () { if (typeof setRefresh === "function") setRefresh(); }, ms);
 }
 if (PILE_ON && MODE !== "plow") {
