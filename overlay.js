@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
 
-var DEFAULT_MODE = window.XM_MODE || "hohoho";   // hohoho | slay | snow | snowball | ornament | canes | tree | treeclear | plow
+var DEFAULT_MODE = window.XM_MODE || "hohoho";   // hohoho | slay | snow | snowball | ornament | canes | tree | treeall | treeclear | plow
 var VOLUME       = 0.55;       // 0 to 1 for the built-in sounds
 var CLAUS_IMG    = "data:image/webp;base64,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";
 // The cut-out pictures (Thrice's Gemini art). build.js puts in only the ones this command uses;
@@ -24,7 +24,7 @@ var extraData = (typeof window.get_extra_datas === "function") ? window.get_extr
 if (typeof extraData === "string") { try { extraData = JSON.parse(extraData); } catch (e) { extraData = {}; } }
 if (!extraData || typeof extraData !== "object") extraData = {};
 
-var MODE = /^(hohoho|slay|snow|snowball|ornament|canes|tree|treeclear|plow)$/.test(extraData.mode || "") ? extraData.mode : DEFAULT_MODE;
+var MODE = /^(hohoho|slay|snow|snowball|ornament|canes|tree|treeall|treeclear|plow)$/.test(extraData.mode || "") ? extraData.mode : DEFAULT_MODE;
 var viewerName = extraData.viewer_name ? String(extraData.viewer_name) : "Chat";
 
 /* A newer run replaces an older one: the older run's leftover timers do nothing. */
@@ -808,8 +808,21 @@ function runCanes() {
 
 /* ---------- Ornament tree memory (kept in this overlay's own browser storage) ---------- */
 var TREE_KEY = "xmTree.v1", TREE_MAX = 400;
+var TREE_DAY_HOUR = 5;                         // the daily tree starts fresh at 5 AM, so a late stream stays on one tree
+var TREE_DROP_BEFORE = 1796747547827;           // Thrice's test ornaments hung before this time are removed (2026-12-08)
 function treeLoad() {
-  try { var a = JSON.parse(window.localStorage.getItem(TREE_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  var a;
+  try { a = JSON.parse(window.localStorage.getItem(TREE_KEY) || "[]"); } catch (e) { a = []; }
+  if (!Array.isArray(a)) a = [];
+  var kept = a.filter(function (o) { return !(o && String(o.n).toLowerCase() === "thricethethird" && (o.t || 0) < TREE_DROP_BEFORE); });
+  if (kept.length !== a.length) treeSave(kept);
+  return kept;
+}
+function treeDayStart() {
+  var d = new Date();
+  if (d.getHours() < TREE_DAY_HOUR) d.setDate(d.getDate() - 1);
+  d.setHours(TREE_DAY_HOUR, 0, 0, 0);
+  return d.getTime();
 }
 function treeSave(a) {
   try { window.localStorage.setItem(TREE_KEY, JSON.stringify(a.slice(-TREE_MAX))); return true; } catch (e) { return false; }
@@ -837,8 +850,10 @@ function runOrnament() {
 /* ---------- TREE: every ornament ever hung, together on one big tree ---------- */
 function hash01(i, salt) { var x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return x - Math.floor(x); }
 
-function runTree() {
-  var list = treeLoad(), N = list.length;
+function runTree(allTime) {
+  var list = treeLoad(), since = treeDayStart();
+  if (!allTime) list = list.filter(function (o) { return (o.t || 0) >= since; });
+  var N = list.length;
   var top = Math.round(H * 0.16), bot = Math.round(H * 0.86), cx = Math.round(W / 2);
   var th = bot - top, halfBase = th * 0.5;
   function halfAt(y) { return halfBase * (y - top) / th; }
@@ -915,7 +930,7 @@ function runTree() {
     var recent = list.slice(-24).reverse().map(function (o) { return esc(o.n); });
     panel = '<div class="xm-panel" style="font-size:' + Math.round(26 * S) + 'px"><div style="font-size:1.2em;margin-bottom:.4em">Hung lately</div>' + recent.join('<br>') + (N > 24 ? '<div style="opacity:.75;margin-top:.4em">+ ' + (N - 24) + ' more</div>' : '') + '</div>';
   }
-  var title = N ? 'Our tree: ' + N + ' ornament' + (N === 1 ? '' : 's') + ' from ' + people + (people === 1 ? ' person' : ' people') : 'Our tree is waiting for its first ornament!';
+  var title = N ? (allTime ? 'All-time tree: ' : "Today's tree: ") + N + ' ornament' + (N === 1 ? '' : 's') + ' from ' + people + (people === 1 ? ' person' : ' people') : (allTime ? 'Our tree is waiting for its first ornament!' : "Today's tree is waiting for its first ornament!");
   var sub = N ? 'Newest: ' + esc(list[N - 1].n) : 'Redeem "Hang an Ornament" to add one';
 
   stage('<style>' +
@@ -1051,7 +1066,7 @@ function runPlow() {
   return (T + 1.2) * 1000;
 }
 
-var holdMs = MODE === "plow" ? runPlow() : MODE === "tree" ? runTree() : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "snowball" ? runSnowball() : runSleigh(false);
+var holdMs = MODE === "plow" ? runPlow() : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "snowball" ? runSnowball() : runSleigh(false);
 // the pile fades out just before WizeBot clears the screen (the next run draws it again from storage)
 setTimeout(function () { pileSave(); if (pileEl) { pileEl.style.transition = "opacity .5s"; pileEl.style.opacity = 0; } }, Math.max(0, holdMs - 600));
 setTimeout(function () { if (typeof setRefresh === "function") setRefresh(); }, holdMs);
