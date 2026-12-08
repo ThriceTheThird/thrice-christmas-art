@@ -15,7 +15,7 @@ var VOLUME       = 0.55;       // 0 to 1 for the built-in sounds
 var CLAUS_IMG    = "data:image/webp;base64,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";
 // The cut-out pictures (Thrice's Gemini art). build.js puts in only the ones this command uses;
 // anything missing falls back to the old drawn shape.
-var ART          = {"cane":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/cane.webp","flake_a":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/flake_a.webp","flake_b":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/flake_b.webp","flake_c":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/flake_c.webp","ornament":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/ornament.webp","reindeer_back":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/reindeer_back.webp","reindeer_lead":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/reindeer_lead.webp","sleigh":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/sleigh.webp","splat":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/splat.webp","star":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/star.webp","tree":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@9f3dd5352325df73eebcef0746095dc0a56614e3/tree.webp"};
+var ART          = {"cane":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/cane.webp","driver_body":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/driver_body.webp","flake_a":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/flake_a.webp","flake_b":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/flake_b.webp","flake_c":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/flake_c.webp","ornament":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/ornament.webp","plow":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/plow.webp","reindeer_back":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/reindeer_back.webp","reindeer_lead":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/reindeer_lead.webp","sleigh":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/sleigh.webp","splat":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/splat.webp","star":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/star.webp","tree":"https://cdn.jsdelivr.net/gh/ThriceTheThird/thrice-christmas-art@05081e94f2e114600b66c0ba4f8e33c186838ce5/tree.webp"};
 // Where the webcam sits on screen, as parts of the screen (0 to 1): center x, center y, width, height.
 // Default = [W] Cam in the Working scenes (656x369 at 1856,332 on 2560x1440). Change if the cam moves.
 var CAM          = { x: 0.853, y: 0.359, w: 0.256, h: 0.256 };
@@ -289,10 +289,14 @@ var SLEIGH_ART = {
   collar: '<ellipse cx="239" cy="64" rx="29" ry="7" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.5"/>',
   arm: "M268,80 C282,80 290,68 293,54",
   mitten: '<ellipse cx="292" cy="56" rx="6" ry="8.5" fill="#f6f6f6" stroke="#bbb" transform="rotate(25 292 56)"/><circle cx="296" cy="48" r="8" fill="#262626" stroke="#000"/><circle cx="294" cy="45" r="2.4" fill="#777"/>',
+  bodyArt: [178, 50, 205],            // Gemini coat picture (driver_body): x, y, width; collar sits under the head
+  bodyCut: 112,
+  chinCut: 66,                       // the head picture stops here (its bottom edge has a dark rim); the coat collar shows below                      // hide the coat below this height (it sits down inside the sleigh)
+  reinsArt: "M305,122 C380,120 450,130 520,140 M305,126 C420,130 560,128 630,122",   // from the coat's mittens to the reindeer
   plate: [168, 128]                  // SLAY plate on the sleigh's red side, below the gold trim
 };
 function picH(name, w) { var d = ART_SIZE[name]; return d ? w * d[1] / d[0] : w; }
-var ART_SIZE = {"cane":[90,160],"flake_a":[113,128],"flake_b":[113,128],"flake_c":[113,128],"ornament":[204,256],"reindeer_back":[300,286],"reindeer_lead":[300,256],"sleigh":[560,409],"splat":[622,640],"star":[183,200],"tree":[652,930]};
+var ART_SIZE = {"cane":[90,160],"driver_body":[420,348],"flake_a":[113,128],"flake_b":[113,128],"flake_c":[113,128],"ornament":[204,256],"plow":[640,414],"reindeer_back":[300,286],"reindeer_lead":[300,256],"sleigh":[560,409],"splat":[622,640],"star":[183,200],"tree":[652,930]};
 // Sunglasses for a reindeer picture: big lens on the near eye, small lens on the far side, arm back to the ear.
 // ex, ey = eye centre; u = 1% of the picture's width.
 function deerShades(ex, ey, u) {
@@ -328,7 +332,16 @@ function sleighArtSvg(slay) {
   var c = A.claus, s = A.sleigh;
   var sleighImg = '<image href="' + ART.sleigh + '" x="' + s[0] + '" y="' + s[1] + '" width="' + s[2] + '" height="' + picH("sleigh", s[2]).toFixed(1) + '"/>';
   out += sleighImg;
-  if (CLAUS_IMG) {
+  var bodyArt = CLAUS_IMG && ART.driver_body;
+  if (bodyArt) {
+    var b = A.bodyArt;
+    out += '<defs><clipPath id="xmSeat"><rect x="0" y="-200" width="760" height="' + (A.bodyCut + 200) + '"/></clipPath></defs>' +
+      '<image clip-path="url(#xmSeat)" href="' + ART.driver_body + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + picH("driver_body", b[2]).toFixed(1) + '"/>';
+    out += '<defs><clipPath id="xmChin"><rect x="0" y="-200" width="760" height="' + (A.chinCut + 200) + '"/></clipPath></defs>' +
+      '<image clip-path="url(#xmChin)" href="' + CLAUS_IMG + '" x="' + c[0] + '" y="' + c[1] + '" width="' + c[2] + '" height="' + c[2] + '"/>';
+    if (slay) out += thriceShades(c[0] + 53, c[1] + 64);
+    out += '<defs><clipPath id="xmFront"><path d="' + A.front + '"/></clipPath></defs><g clip-path="url(#xmFront)">' + sleighImg + '</g>';
+  } else if (CLAUS_IMG) {
     out += A.body;
     out += '<image href="' + CLAUS_IMG + '" x="' + c[0] + '" y="' + c[1] + '" width="' + c[2] + '" height="' + c[2] + '"/>';
     if (slay) out += thriceShades(c[0] + 53, c[1] + 64);
@@ -337,7 +350,7 @@ function sleighArtSvg(slay) {
       '<path d="' + A.arm + '" stroke="#3d070b" stroke-width="17" fill="none" stroke-linecap="round"/><path d="' + A.arm + '" stroke="#a8121c" stroke-width="12.5" fill="none" stroke-linecap="round"/>' +
       A.mitten;
   }
-  out += '<path d="' + A.reins + '" stroke="#e8b83a" stroke-width="3" fill="none"/>';
+  out += '<path d="' + (bodyArt ? A.reinsArt : A.reins) + '" stroke="#e8b83a" stroke-width="3" fill="none"/>';
   if (slay) out += '<rect x="' + A.plate[0] + '" y="' + A.plate[1] + '" width="96" height="28" rx="5" fill="#111" stroke="#e8b83a" stroke-width="3"/>' +
     '<text x="' + (A.plate[0] + 48) + '" y="' + (A.plate[1] + 22) + '" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="22" fill="#e8b83a">SLAY</text>';
   return '<svg id="xmSvg" xmlns="http://www.w3.org/2000/svg" width="' + Math.round(760 * 0.95 * S) + '" viewBox="0 0 760 250" style="overflow:visible">' + out + '</svg>';
@@ -551,7 +564,9 @@ function runSleigh(slay) {
   var fly = document.getElementById("xmFly"), bob = document.getElementById("xmBobEl");
   var trail = setInterval(function () { trailTick(bob); }, 55);
   var tStart = now();
-  // sound: real files attached in WizeBot's Sound configuration for this command
+  var hoLag = 0;
+  if (!slay) { try { var hoSnd = new Audio("https://datas-01.wizebot.tv/files_upload/global/1040752/cmd_4214834/7ac93db1adbbe1e9849ea57cdbff7dd6.mp3"); hoSnd.volume = 0.5; var hoT0 = Date.now(); hoSnd.addEventListener("playing", function () { hoLag = Math.min(1500, Date.now() - hoT0); }); hoSnd.play().catch(function () {}); } catch (e) {} }
+  // !hohoho plays its voice here (command Sound volume stays 0) so the HO words wait for it; !slay uses the command's Sound
 
   var mid = T * 0.34 * 1000;
   if (slay) {
@@ -559,12 +574,12 @@ function runSleigh(slay) {
     setTimeout(function () { var e = document.getElementById("xmH0"); e.classList.remove("show"); e.classList.add("out"); document.getElementById("xmSub").classList.remove("show"); }, mid + 2300);
   } else {
     [0, 1, 2].forEach(function (i) {
-      setTimeout(function () {
+      setTimeout(function () { setTimeout(function () {
         var e = document.getElementById("xmH" + i);
         if (i > 0) document.getElementById("xmH" + (i - 1)).classList.add("out");
         e.classList.add("show");
         if (i === 0) document.getElementById("xmSub").classList.add("show");
-      }, mid + i * 620);
+      }, hoLag); }, [2430, 2760, 3080][i]);   // timed to the HO words in the voice file
     });
     setTimeout(function () { var e = document.getElementById("xmH2"); e.classList.remove("show"); e.classList.add("out"); document.getElementById("xmSub").classList.remove("show"); }, mid + 3100);
   }
@@ -993,6 +1008,7 @@ function runTreeClear() {
 /* ---------- Snowplow: drives along the bottom and clears the pile ---------- */
 var PLOW_SOUND = 0.8;              // loudness of the built-in rumble + toot (on top of VOLUME)
 function plowSvg(w, h) {           // a little red plow truck facing right, yellow blade in front
+  if (ART.plow) return '<img src="' + ART.plow + '" style="width:' + w + 'px;height:' + h + 'px;object-fit:contain;object-position:bottom">';   // Gemini plow truck
   return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 200 124" style="overflow:visible">' +
     '<rect x="70" y="6" width="22" height="9" rx="3" fill="#ff9a1a" class="xm-beacon"/>' +
     '<rect x="66" y="14" width="30" height="5" rx="2" fill="#555"/>' +
@@ -1029,7 +1045,7 @@ function plowSound(t, T) {
   });
 }
 function runPlow() {
-  var T = 6.5, pw = Math.round(170 * S), ph = Math.round(pw * 0.62);
+  var T = 6.5, pw = Math.round((ART.plow ? 230 : 170) * S), ph = Math.round(pw * (ART.plow ? picH("plow", 100) / 100 : 0.62));
   var from = -pw, to = W + pw * 1.6;
   if (PILE_ON && !pile) pile = pileLoad();
   var had = 0;
