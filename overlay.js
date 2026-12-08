@@ -291,6 +291,7 @@ var SLEIGH_ART = {
   mitten: '<ellipse cx="292" cy="56" rx="6" ry="8.5" fill="#f6f6f6" stroke="#bbb" transform="rotate(25 292 56)"/><circle cx="296" cy="48" r="8" fill="#262626" stroke="#000"/><circle cx="294" cy="45" r="2.4" fill="#777"/>',
   bodyArt: [178, 50, 205],            // Gemini coat picture (driver_body): x, y, width; collar sits under the head
   bodyCut: 112,
+  headShift: 12,                     // move the head right this much over the coat picture (Thrice 2026-12-08)
   chinCut: 66,                       // the head picture stops here (its bottom edge has a dark rim); the coat collar shows below                      // hide the coat below this height (it sits down inside the sleigh)
   reinsArt: "M305,122 C380,120 450,130 520,140 M305,126 C420,130 560,128 630,122",   // from the coat's mittens to the reindeer
   plate: [168, 128]                  // SLAY plate on the sleigh's red side, below the gold trim
@@ -335,6 +336,7 @@ function sleighArtSvg(slay) {
   var bodyArt = CLAUS_IMG && ART.driver_body;
   if (bodyArt) {
     var b = A.bodyArt;
+    c = [c[0] + A.headShift, c[1], c[2]];   // head sits a little further right on the coat
     out += '<defs><clipPath id="xmSeat"><rect x="0" y="-200" width="760" height="' + (A.bodyCut + 200) + '"/></clipPath></defs>' +
       '<image clip-path="url(#xmSeat)" href="' + ART.driver_body + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + picH("driver_body", b[2]).toFixed(1) + '"/>';
     out += '<defs><clipPath id="xmChin"><rect x="0" y="-200" width="760" height="' + (A.chinCut + 200) + '"/></clipPath></defs>' +
