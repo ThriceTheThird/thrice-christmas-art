@@ -50,10 +50,15 @@ var ac = null, bus = null;
 try {
   var AC = window.AudioContext || window.webkitAudioContext;
   if (AC) {
-    ac = new AC(); if (ac.resume) ac.resume();
-    bus = ac.createDynamicsCompressor();      // keeps layered sounds from clipping
-    bus.threshold.value = -16; bus.knee.value = 12; bus.ratio.value = 4; bus.attack.value = 0.003; bus.release.value = 0.25;
-    bus.connect(ac.destination);
+    // ONE audio engine per page, reused by every run: a new one each run starts slowly (the sound lags the picture) and they pile up
+    if (window.__xmAC && window.__xmAC.state !== "closed") { ac = window.__xmAC; bus = window.__xmBus; }
+    else {
+      ac = window.__xmAC = new AC();
+      bus = window.__xmBus = ac.createDynamicsCompressor();      // keeps layered sounds from clipping
+      bus.threshold.value = -16; bus.knee.value = 12; bus.ratio.value = 4; bus.attack.value = 0.003; bus.release.value = 0.25;
+      bus.connect(ac.destination);
+    }
+    if (ac.state !== "running" && ac.resume) ac.resume();
   }
 } catch (e) { ac = null; bus = null; }
 
@@ -580,13 +585,13 @@ function runSleigh(slay) {
   var trail = setInterval(function () { trailTick(bob); }, 55);
   var tStart = now();
   var hoLag = 0;
-  if (!slay) { try { var hoSnd = new Audio("https://datas-01.wizebot.tv/files_upload/global/1040752/cmd_4214834/7ac93db1adbbe1e9849ea57cdbff7dd6.mp3"); hoSnd.volume = 0.5; var hoT0 = Date.now(); hoSnd.addEventListener("playing", function () { hoLag = Math.min(1500, Date.now() - hoT0); }); hoSnd.play().catch(function () {}); } catch (e) {} }
-  // !hohoho plays its voice here (command Sound volume stays 0) so the HO words wait for it; !slay uses the command's Sound
+  { try { var hoSnd = new Audio(slay ? "https://datas-01.wizebot.tv/files_upload/global/1040752/cmd_4214836/c69afa754385beb66dbe867f2b72ba1e.mp3" : "https://datas-01.wizebot.tv/files_upload/global/1040752/cmd_4214834/7ac93db1adbbe1e9849ea57cdbff7dd6.mp3"); hoSnd.volume = 0.5; var hoT0 = Date.now(); hoSnd.addEventListener("playing", function () { hoLag = Math.min(1500, Date.now() - hoT0); }); hoSnd.play().catch(function () {}); } catch (e) {} }
+  // !hohoho and !slay play their voice here (the command's own Sound volume stays 0) so the words wait for it
 
   var mid = T * 0.34 * 1000;
   if (slay) {
-    setTimeout(function () { document.getElementById("xmH0").classList.add("show"); document.getElementById("xmSub").classList.add("show"); }, mid);
-    setTimeout(function () { var e = document.getElementById("xmH0"); e.classList.remove("show"); e.classList.add("out"); document.getElementById("xmSub").classList.remove("show"); }, mid + 2300);
+    setTimeout(function () { setTimeout(function () { document.getElementById("xmH0").classList.add("show"); document.getElementById("xmSub").classList.add("show"); }, hoLag); }, mid);
+    setTimeout(function () { var e = document.getElementById("xmH0"); e.classList.remove("show"); e.classList.add("out"); document.getElementById("xmSub").classList.remove("show"); }, mid + 2300 + 600);
   } else {
     [0, 1, 2].forEach(function (i) {
       setTimeout(function () { setTimeout(function () {
@@ -658,14 +663,14 @@ function blizzardSound(t, T) {
   // low roar under everything
   var a = ac.createBufferSource(), lp = ac.createBiquadFilter(), ga = ac.createGain();
   a.buffer = noiseBuf(T + 1); lp.type = "lowpass"; lp.frequency.value = 320;
-  ga.gain.setValueAtTime(0.0001, t); ga.gain.linearRampToValueAtTime(0.55 * v, t + 2.5);
+  ga.gain.setValueAtTime(0.0001, t); ga.gain.linearRampToValueAtTime(0.55 * v, t + 1.0);
   ga.gain.setValueAtTime(0.55 * v, t + T - 2.5); ga.gain.linearRampToValueAtTime(0.0001, t + T);
   a.connect(lp); lp.connect(ga); ga.connect(bus); a.start(t); a.stop(t + T + 0.5);
   // howling gusts: a whistling band that swoops up and down
   var b = ac.createBufferSource(), bp = ac.createBiquadFilter(), gb = ac.createGain();
   b.buffer = noiseBuf(T + 1); bp.type = "bandpass"; bp.Q.value = 7; bp.frequency.setValueAtTime(500, t);
   gb.gain.setValueAtTime(0.0001, t);
-  for (var k = 1.2; k < T - 1.5; k += rnd(1.6, 3)) {
+  for (var k = 0.5; k < T - 1.5; k += rnd(1.6, 3)) {
     var peak = rnd(0.12, 0.3) * v, f = rnd(600, 1300);
     gb.gain.linearRampToValueAtTime(peak, t + k); bp.frequency.linearRampToValueAtTime(f, t + k);
     gb.gain.linearRampToValueAtTime(peak * 0.25, t + k + rnd(0.8, 1.4)); bp.frequency.linearRampToValueAtTime(f * 0.6, t + k + 1.2);
@@ -1202,18 +1207,31 @@ function runPlow(auto) {
   return (T + 1.2) * 1000;
 }
 
-var holdMs = MODE === "plow" ? (PILE_ON ? runPlow() : 100) : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "blizzard" ? runBlizzard() : MODE === "snowball" ? runSnowball() : runSleigh(false);
 // the pile fades out just before WizeBot clears the screen (the next run draws it again from storage)
 function finishRun(ms) {
   setTimeout(function () { pileSave(); }, Math.max(0, ms - 600));
   setTimeout(function () { if (typeof setRefresh === "function") setRefresh(); }, ms);
 }
-if (PILE_ON && MODE !== "plow") {
-  // too deep at the end of this run? the snowplow drives through before the screen clears
-  setTimeout(function () {
-    if (window.__xmRun !== myRun) return;
-    if (pileTop() >= PILE_AUTO) finishRun(runPlow(true)); else finishRun(600);
-  }, Math.max(0, holdMs - 600));
-} else finishRun(holdMs);
+function go() {
+  var holdMs = MODE === "plow" ? (PILE_ON ? runPlow() : 100) : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "blizzard" ? runBlizzard() : MODE === "snowball" ? runSnowball() : runSleigh(false);
+  if (PILE_ON && MODE !== "plow") {
+    // too deep at the end of this run? the snowplow drives through before the screen clears
+    setTimeout(function () {
+      if (window.__xmRun !== myRun) return;
+      if (pileTop() >= PILE_AUTO) finishRun(runPlow(true)); else finishRun(600);
+    }, Math.max(0, holdMs - 600));
+  } else finishRun(holdMs);
+}
+// picture and sound start together: wait (at most 0.9 s) until the audio engine is really running, plus the speaker delay it reports
+if (ac && /^(snow|blizzard|snowball|ornament|canes|slay|plow)$/.test(MODE)) {
+  var audioWait0 = Date.now();
+  (function audioPoll() {
+    if (ac.state === "running" && ac.currentTime > 0) {
+      var extra = Math.max(0, Math.min(400, Math.round(((ac.outputLatency || 0) + (ac.baseLatency || 0)) * 1000)));
+      if (extra > 0) setTimeout(go, extra); else go();
+    } else if (Date.now() - audioWait0 > 900) go();
+    else { if (ac.state !== "running" && ac.resume) ac.resume(); setTimeout(audioPoll, 15); }
+  })();
+} else go();
 
 })();
