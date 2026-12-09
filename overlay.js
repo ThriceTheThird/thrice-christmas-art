@@ -5,12 +5,13 @@
      hohoho    = Claus sleigh flyby, candy cane / snowflake / ornament trail, "HO HO HO"
      slay      = same sleigh, shades on the reindeer, "SLAY" plate + big drop
      snow      = a snowfall burst
+     blizzard  = a heavy, windy, darker snowstorm (the snowpile page fills the pile near the top)
      snowball  = a snowball splats on the screen with the viewer's name
    Self-contained: no outside files. The Claus head picture is inside this file.
    ============================================================ */
 (function () {
 
-var DEFAULT_MODE = window.XM_MODE || "hohoho";   // hohoho | slay | snow | snowball | ornament | canes | tree | treeall | treeclear | plow
+var DEFAULT_MODE = window.XM_MODE || "hohoho";   // hohoho | slay | snow | blizzard | snowball | ornament | canes | tree | treeall | treeclear | plow
 var VOLUME       = 0.55;       // 0 to 1 for the built-in sounds
 var CLAUS_IMG    = "data:image/webp;base64,UklGRvAKAABXRUJQVlA4WAoAAAAwAAAAVwAAVwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIUwIAAA2QRNu2aUc7xkfZtm3rj/TKtm3btm3btm3bim07ufvcQjMiJgD/yoeAdqHaMbgi4XoHWO7qJRCJGqxwYfBdnXRHcq+t3KuP7iWTZb/k/GFdVO+G5Ke3d9XF3//Ujd80cTNFmXwjhNn1SEyzRWchBhre1TAECodaSylfYB/UhkFmsVY1ofh1kIybblD+JkCC/TUQNs2zIZAu/WJQLu7R/BzbBrDuP7SbrCmNed6hc1QB4DXvH/GcifvZ5MM8YyKpsOH8XprK4E6f+Q2J4zSwT/m9lmMO+Nf0odgHXZcXEWBSl72Kqwj1I/M5pIOGy+8LhYbNmZ5By+Z5Fki2a3Am1TJZINqh87pUewZdl36mK+9lbYqKKmZ4kFo+y57scpJU1HQ/tYA35UtfgFGM4rsWbANcDDLKfAhSAKAZkGmtjN5HXdUA2NlexmQ7aNoDmv4cTLBKxhN/dYujRQT1hHoHiIwJI/h/+LSgQVNrG2fVlMYLfpBgosDO9nyHwTl5Kt8CEoGzbDS19hv0POsb9DzOBjou+BF/17vNuroO7gjfTDTs3zZOZfkcTIYz6aqQPPFn++yQnSOoJ+jfFLKhuAP+cROdGDbuFgDLBYKNLyDx7rCb6r5Dprd7UWVS3zxpoyksq1leUz6Wh6rSp/soA9jQQ9GgQXM2CBm6WBGwOgv6uUoI6rlLlW1DLAgqLcD686OmigA4F3g27uotsu55GoBzVp1zV68QlVoTAN4p+ec/Z3H0BHeuk/kzhjIYXAaD3nCy62eCrKsgsErfkR7qLkFk7Sf+yQEAVlA4IKYGAABwHgCdASpYAFgAPm0wkUakIyGhLjQLMIANiWINt4WuNl8kWxdpyMTX39Q3iQdKLzAfsf/o/Zu9Kf+q9LrqQ/QA6XPysM0v/gHaf32+LH0RJ7pi8Te+na/3irLHE1pUJo3kV+svYG/XfrMoi/0J4seN/iv0xnC9jo0Ir5GZpSzttArhjdeVnKkJQG8PpXs9bhBxavdfU4kShr+To/vCiDTI58bpDh8orlU1T5gYJGqsm5C7WKOqvX84q5l99As+r13MTv6XxFDkKD1WsXMRu6061ennBLETWTu0GUih57H/s04jwjruq9bGCCytVWPoHpfMw0CLguT5nNx85MAA/v1uSlRXUDIL3Z0CvjMVMHS0ose290PcHg3ShJ933mAU8S4jfpLe/y9JneJoKtwGB/Sr2O/bj/mAqmjUGwg2oc2Kqtfz0mb2ethLi2iTr9LbXn1pzZPt0HsQjOEvM07iPQ20dW1tEIjBUo+yqtQmrf+QgPzxs719SX6i7dpF94eL69RORuF/Mu//6wR6MxC64+7oAuVGvXS0z6dqX6Z/1S+hO5cTQkQxaBsBCCdJfEJutPffRpdJ5i+K0a1UH2zsvk/1ZsX+OvpkXq9gzTWIU9AIa8wthuj0f4NeX3O/2Vy5ZaK+3Mrz7fgO/+o/nqqj//Ex/p0UYIU418WDEPBYDMaepZNiRCpXJeKBZjuvzZ7CI3CcYYKsqL+iV82wr6aFWeQQn5XOFG6oFe2X+Q3CM0ktuq4Na2FBJ0EgMuTCfnOgKkmPsYgoN41YAv2g0a9H0r1uznqMU7FAVyzPgY1uDPxw0ljexzzj89oIfEK2KhlIzvlIVzZB3tvGLqUPDgeX+lV1XY3Ps3kfjtO9a3z8hETBsf2bcx3jgWsQtfNA+tJEEa57hBDxB4MYfL1/lKQh0pv3u4DP4HTt55TVU+1RKtIrrVPG2VQBXH+KUTA5p7vnaueO3e6orB6ADyDsWR2u08GapaUeML/XxRWhq0RwunwQGxPkj3z8DgK4yJrwn1+P+6D24zGY3vjyXP8tmZGqZnnAMXO9RP62OuGSOiMIrXUO7jWz++wNX5YOHrBG2QkH2/pJZyvp8Wr+eu1k8MxSJ0TL+jcht0OCVK0MO3IBJEtsQV6+aeMFpK1sO0w+O/pq1zAxrQjpiAg+4Mt6Zlt8KfqsJPKkX7I8mtPqDe/6TEQA2nOvuEVaoeCsK7fxsSBKEf8+AApTsgfPj4Mks3asONoYhbefSYEuV4Ov6heyiJjpNqCKoh2RgbMtQotrVJK7aA/T3O69CKxCbFRS1P5AZVFbvnitTi8crLRh+OrqwHF6GsGAgTfDUNrz2cnI+7BRnEziNGOaehZLbUm68vogP+9vLLlnuubMP2PHHGGveXwqC3Acot5Nd1IUTfLnMpmbdyg7ElfoZ8aU2SVo5OdYuL+xRly2dRMFL3y70b0steciuaBDVoUxsgecnAWsDAOYyBr3ne4hJjwFxEbj1CVaTSs+vUoADBKUb9FTXgSigO3WsTikZL1QnoNYZfckQG2nkc8nireiTa+LVi0Oe19hwPwT8lokbYSplgHkNnCDyKX7+tq7y1Xr0oS1rnIyFoHNDc/57pXyyX+e5uPAeFLIItM2PBYvkO9BirSAWCg3ATKmv2+D2Xrnq8Pfb8+HLfrV6vpRbf00/60g9FMAPV9I53KVQU5J/UdMnjuX9+hkZbIpRJVMh7++boppbiCw4EzxhAKNaojMTnrGjHJCpwfbMQQRMlKM+7x1tuqevKpXwoZl8dsLPNcgtPvwchQJnEqfxxsBOsDt/7LMzzjUYDqqHIt3bXwRasvFmJ7k5QgyLiTnkB/u01tFPs7h21HfOotc3GKQOIwIKgaQzQAjMYmNVD7dbQONyqUnLBdsaEJ6KAq1TdShnT5l6FEyBOa6/Rw39T1fszxhbSN+n2P2V0lXlBzXdG3sTKVXtbcjiGcytGmmcDJd5shiot9UTP3qrdo6hfY701cfMla+8E4BxXehcfmKZ0KSRRXmQeUs5tjFqCDUbGg1H4Tr0DfoIJli2BWORJZ3WNpfd2Fciabgy/rL9EBRqmbIW2wi+Vm96WvL+Sf/QKydOHDjzlsB4NN88ihZvJzbZ8XqQ2gNOIPPyV7R6Mh/ApHM0t/ZKw8ISaxaH044guHbhtK2YTLK5g8JN6OJ1K3pBVyV9hSumyLi1J/NaYpBqobBPMLhMbL81E3tfhz+pUzaL7WQTetLm17liTdsXgnGTYXYddx5wxzo2ibh3OVNoBjgAAAA";
 // The cut-out pictures (Thrice's Gemini art). build.js puts in only the ones this command uses;
@@ -24,7 +25,7 @@ var extraData = (typeof window.get_extra_datas === "function") ? window.get_extr
 if (typeof extraData === "string") { try { extraData = JSON.parse(extraData); } catch (e) { extraData = {}; } }
 if (!extraData || typeof extraData !== "object") extraData = {};
 
-var MODE = /^(hohoho|slay|snow|snowball|ornament|canes|tree|treeall|treeclear|plow)$/.test(extraData.mode || "") ? extraData.mode : DEFAULT_MODE;
+var MODE = /^(hohoho|slay|snow|blizzard|snowball|ornament|canes|tree|treeall|treeclear|plow)$/.test(extraData.mode || "") ? extraData.mode : DEFAULT_MODE;
 var viewerName = extraData.viewer_name ? String(extraData.viewer_name) : "Chat";
 
 /* A newer run replaces an older one: the older run's leftover timers do nothing. */
@@ -644,6 +645,91 @@ function runSnow() {
   return 15500;
 }
 
+/* ---------- Blizzard: a serious storm. Dark sky, strong wind from the left, thick snow, howling gusts.
+   The always-on snowpile page (snowpile/snowpile.html) fills the pile near the top; this overlay only draws the storm. */
+var BLIZ_TIME  = 18;     // seconds of storm (snow keeps falling until about 3 s after this)
+var BLIZ_DOTS  = 900;    // small snow dots in the air at once (one canvas, cheap; more = thicker)
+var BLIZ_FLAKES = 90;    // big art flakes on top
+var BLIZ_DARK  = 0.55;   // how dark the sky gets, 0 to 1
+var BLIZ_WIND  = 0.9;    // wind sound loudness, on top of VOLUME (0 = no sound)
+function blizzardSound(t, T) {
+  if (!ac || BLIZ_WIND <= 0) return;
+  var v = VOLUME * BLIZ_WIND;
+  // low roar under everything
+  var a = ac.createBufferSource(), lp = ac.createBiquadFilter(), ga = ac.createGain();
+  a.buffer = noiseBuf(T + 1); lp.type = "lowpass"; lp.frequency.value = 320;
+  ga.gain.setValueAtTime(0.0001, t); ga.gain.linearRampToValueAtTime(0.55 * v, t + 2.5);
+  ga.gain.setValueAtTime(0.55 * v, t + T - 2.5); ga.gain.linearRampToValueAtTime(0.0001, t + T);
+  a.connect(lp); lp.connect(ga); ga.connect(bus); a.start(t); a.stop(t + T + 0.5);
+  // howling gusts: a whistling band that swoops up and down
+  var b = ac.createBufferSource(), bp = ac.createBiquadFilter(), gb = ac.createGain();
+  b.buffer = noiseBuf(T + 1); bp.type = "bandpass"; bp.Q.value = 7; bp.frequency.setValueAtTime(500, t);
+  gb.gain.setValueAtTime(0.0001, t);
+  for (var k = 1.2; k < T - 1.5; k += rnd(1.6, 3)) {
+    var peak = rnd(0.12, 0.3) * v, f = rnd(600, 1300);
+    gb.gain.linearRampToValueAtTime(peak, t + k); bp.frequency.linearRampToValueAtTime(f, t + k);
+    gb.gain.linearRampToValueAtTime(peak * 0.25, t + k + rnd(0.8, 1.4)); bp.frequency.linearRampToValueAtTime(f * 0.6, t + k + 1.2);
+  }
+  gb.gain.linearRampToValueAtTime(0.0001, t + T);
+  b.connect(bp); bp.connect(gb); gb.connect(bus); b.start(t); b.stop(t + T + 0.5);
+}
+function runBlizzard() {
+  var T = BLIZ_TIME, out = '', i;
+  out += '<style>' +
+    '.xm-bz{position:fixed;top:-6%;animation:xm-bz var(--t) linear forwards;opacity:0}' +
+    '@keyframes xm-bz{0%{transform:translate(0,0) rotate(0);opacity:0}6%{opacity:var(--o)}94%{opacity:var(--o)}100%{transform:translate(var(--dx),' + Math.round(H * 1.14) + 'px) rotate(var(--rot));opacity:0}}' +
+    '.xm-gust{position:fixed;height:' + Math.max(1, Math.round(2 * S)) + 'px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));animation:xm-gust var(--t) linear forwards;opacity:0}' +
+    '@keyframes xm-gust{0%{transform:translateX(0);opacity:0}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translateX(' + Math.round(W * 1.5) + 'px) translateY(var(--dy));opacity:0}}' +
+    '@keyframes xm-sky{0%{opacity:0}12%{opacity:1}' + Math.round((T - 2) / (T + 3) * 100) + '%{opacity:1}100%{opacity:0}}' +
+    '@keyframes xm-sway{0%,100%{opacity:.55}50%{opacity:1}}' +
+    '</style>';
+  // dark storm sky, plus a white-out haze low down that pulses with the gusts
+  out += '<div style="position:fixed;inset:0;background:linear-gradient(180deg,rgba(28,38,58,' + BLIZ_DARK + ') 0%,rgba(60,76,102,' + (BLIZ_DARK * 0.8).toFixed(2) + ') 55%,rgba(200,214,232,' + (BLIZ_DARK * 0.55).toFixed(2) + ') 100%);animation:xm-sky ' + (T + 3) + 's ease-in-out forwards"></div>';
+  out += '<div style="position:fixed;inset:0;background:radial-gradient(ellipse at 30% 70%,rgba(235,242,250,.32),rgba(235,242,250,0) 70%);animation:xm-sky ' + (T + 3) + 's ease-in-out forwards"><div style="position:absolute;inset:0;background:inherit;animation:xm-sway 2.3s ease-in-out infinite"></div></div>';
+  out += '<canvas id="xmBzSnow" width="' + W + '" height="' + H + '" style="position:fixed;left:0;top:0;width:' + W + 'px;height:' + H + 'px"></canvas>';
+  var fl = [];
+  for (i = 0; i < BLIZ_FLAKES; i++) {   // big art flakes tumbling in the wind
+    var f = { sz: Math.round(rnd(16, 46) * S) };
+    fl.push(f);
+    out += '<div class="xm-bz" style="left:' + rnd(-55, 95).toFixed(1) + '%;animation-delay:' + rnd(0, T - 2).toFixed(2) + 's;--t:' + rnd(2.6, 4.4).toFixed(2) + 's;--dx:' + Math.round(rnd(800, 1400) * S) + 'px;--rot:' + Math.round(rnd(360, 900)) + 'deg;--o:.95">' + flakeHtml(f.sz) + '</div>';
+  }
+  for (i = 0; i < 70; i++) {   // wind streaks
+    out += '<div class="xm-gust" style="left:' + rnd(-45, -10).toFixed(1) + '%;top:' + rnd(2, 96).toFixed(1) + '%;width:' + Math.round(rnd(120, 380) * S) + 'px;animation-delay:' + rnd(0.5, T - 1).toFixed(2) + 's;--t:' + rnd(0.9, 1.7).toFixed(2) + 's;--dy:' + Math.round(rnd(20, 90) * S) + 'px;--o:' + rnd(0.3, 0.7).toFixed(2) + '"></div>';
+  }
+  stage(out + '<div class="xm-sub" id="xmSub" style="top:8%;font-size:' + Math.round(64 * S) + 'px;-webkit-text-stroke-color:#0d2140;text-shadow:0 5px 0 #0d2140,0 0 ' + Math.round(30 * S) + 'px rgba(200,225,255,.9)">🌨 ' + esc(viewerName) + ' called a BLIZZARD! 🌨</div>');
+  // the thick small snow is drawn on one canvas: BLIZ_DOTS dots always in the air, blown sideways in gusts
+  var cv = document.getElementById("xmBzSnow"), cx = cv && cv.getContext ? cv.getContext("2d") : null;
+  if (cx) {
+    var dots = [], tStart = performance.now(), last = tStart;
+    var newDot = function (anywhere) {
+      var far = Math.random();
+      return { x: anywhere ? rnd(-W * 0.3, W) : rnd(-W * 0.5, W * 0.9), y: anywhere ? rnd(-H, H) : rnd(-H * 0.3, -10),
+               r: Math.max(1.2, (1.2 + far * 3.8) * S), vy: (260 + far * 380) * S, vx: (420 + far * 520) * S, a: 0.35 + far * 0.6, ph: rnd(0, 6.28) };
+    };
+    for (i = 0; i < BLIZ_DOTS; i++) dots.push(newDot(true));
+    (function frame(ts) {
+      if (window.__xmRun !== myRun) return;
+      var el = (ts - tStart) / 1000, dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+      var fade = Math.min(1, el / 1.5) * Math.max(0, Math.min(1, (T + 2.5 - el) / 2.5));   // ramp in, then die down after T
+      var gust = 1 + 0.55 * Math.sin(el * 0.9) + 0.3 * Math.sin(el * 2.3 + 1);
+      cx.clearRect(0, 0, W, H);
+      cx.fillStyle = "#fff";
+      for (var d = 0; d < dots.length; d++) {
+        var p = dots[d];
+        p.x += p.vx * gust * dt; p.y += p.vy * dt + Math.sin(el * 3 + p.ph) * 30 * S * dt;
+        if (p.y > H + 10 || p.x > W + 20) { if (el < T) dots[d] = newDot(false); else { p.y = H * 3; continue; } }
+        cx.globalAlpha = p.a * fade;
+        cx.beginPath(); cx.ellipse(p.x, p.y, p.r * (1 + 0.5 * gust), p.r, 0.35, 0, 6.283); cx.fill();
+      }
+      if (el < T + 3) requestAnimationFrame(frame); else cx.clearRect(0, 0, W, H);
+    })(tStart);
+  }
+  blizzardSound(now(), T + 2);
+  setTimeout(function () { document.getElementById("xmSub").classList.add("show"); }, 400);
+  setTimeout(function () { document.getElementById("xmSub").classList.remove("show"); }, 6000);
+  return (T + 4) * 1000;
+}
+
 function splatSvg() {
   if (ART.splat) return '<img src="' + ART.splat + '" style="width:100%;height:100%;display:block;filter:drop-shadow(0 8px 10px rgba(93,134,168,.55))" alt="">';
   var blobs = '';
@@ -1116,7 +1202,7 @@ function runPlow(auto) {
   return (T + 1.2) * 1000;
 }
 
-var holdMs = MODE === "plow" ? (PILE_ON ? runPlow() : 100) : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "snowball" ? runSnowball() : runSleigh(false);
+var holdMs = MODE === "plow" ? (PILE_ON ? runPlow() : 100) : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "blizzard" ? runBlizzard() : MODE === "snowball" ? runSnowball() : runSleigh(false);
 // the pile fades out just before WizeBot clears the screen (the next run draws it again from storage)
 function finishRun(ms) {
   setTimeout(function () { pileSave(); }, Math.max(0, ms - 600));
