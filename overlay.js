@@ -1212,7 +1212,22 @@ function finishRun(ms) {
   setTimeout(function () { pileSave(); }, Math.max(0, ms - 600));
   setTimeout(function () { if (typeof setRefresh === "function") setRefresh(); }, ms);
 }
+// !snow / !canerain / !ornamentdrop / !tree: WizeBot used to start the command's Sound itself, late and not tied to the picture.
+// Now the script plays the same hosted file the moment the picture starts (like !hohoho / !slay). Each command's Sound volume in WizeBot must be 0.
+var CMD_SOUND = {
+  snow:     "https://datas-01.wizebot.tv/files_upload/global/1040752/cmd_4214838/54ecdd65672b38b172c2e214baa3b1d0.mp3",
+  canes:    "https://datas-01.wizebot.tv/files_upload/global/1040752/cmd_4214842/ebdf3f536aff4736e55d470394699f62.mp3",
+  ornament: "https://datas-01.wizebot.tv/files_upload/global/1040752/cmd_4214841/e93e87adfae233bce3792b1125872d56.mp3",
+  tree:     "https://datas-01.wizebot.tv/files_upload/global/1040752/cmd_4214841/4d7f2fb5df44aa1938cbb8e0408ab866.mp3"
+};
+var CMD_SOUND_VOLUME = 0.5;   // same as the 50 the commands had in WizeBot
+function playCmdSound() {
+  var u = CMD_SOUND[MODE];
+  if (!u) return;
+  try { var a = new Audio(u); a.volume = CMD_SOUND_VOLUME; a.play().catch(function () {}); } catch (e) {}
+}
 function go() {
+  playCmdSound();
   var holdMs = MODE === "plow" ? (PILE_ON ? runPlow() : 100) : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "blizzard" ? runBlizzard() : MODE === "snowball" ? runSnowball() : runSleigh(false);
   if (PILE_ON && MODE !== "plow") {
     // too deep at the end of this run? the snowplow drives through before the screen clears
