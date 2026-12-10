@@ -25,7 +25,7 @@ var extraData = (typeof window.get_extra_datas === "function") ? window.get_extr
 if (typeof extraData === "string") { try { extraData = JSON.parse(extraData); } catch (e) { extraData = {}; } }
 if (!extraData || typeof extraData !== "object") extraData = {};
 
-var MODE = /^(hohoho|slay|snow|blizzard|snowball|ornament|canes|tree|treeall|treeclear|plow)$/.test(extraData.mode || "") ? extraData.mode : DEFAULT_MODE;
+var MODE = /^(hohoho|slay|snow|blizzard|snowball|dreamball|ornament|canes|tree|treeall|treeclear|plow)$/.test(extraData.mode || "") ? extraData.mode : DEFAULT_MODE;
 var viewerName = extraData.viewer_name ? String(extraData.viewer_name) : "Chat";
 
 /* A newer run replaces an older one: the older run's leftover timers do nothing. */
@@ -780,6 +780,64 @@ function runSnowball() {
   return 7500;
 }
 
+// DREAMBALL: the cam snowball, then snow butterflies burst out of the splat
+function snowButterflySvg(sz) {
+  var wing = '<path d="M30,30 C34,10 52,2 57,11 C62,20 48,31 30,32 Z" fill="url(#xmWingIce)" stroke="#9fd8ff" stroke-width="1.6"/>' +
+    '<path d="M30,33 C46,33 54,43 48,51 C42,58 33,48 30,35 Z" fill="url(#xmWingIce)" stroke="#9fd8ff" stroke-width="1.6"/>' +
+    '<path d="M32,30 L52,13 M32,29 L45,10 M32,31 L54,19 M32,35 L46,49" stroke="#ffffff" stroke-width="1.3" fill="none" opacity=".95"/>' +
+    '<circle cx="50" cy="14" r="2.4" fill="#fff"/><circle cx="45" cy="46" r="1.8" fill="#fff"/>';
+  var side = function (flip) { return '<g' + (flip ? ' transform="translate(60,0) scale(-1,1)"' : '') + '><g class="xm-wing">' + wing + '</g></g>'; };
+  return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 60 60" style="overflow:visible;filter:drop-shadow(0 0 ' + Math.round(sz * 0.14) + 'px rgba(190,230,255,.95))">' +
+    '<defs><radialGradient id="xmWingIce" cx="30" cy="30" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3f5ff"/><stop offset="1" stop-color="#8fd0ff"/></radialGradient></defs>' +
+    '<style>.xm-wing{transform-origin:30px 32px;animation:xm-wingbeat .26s ease-in-out infinite alternate}@keyframes xm-wingbeat{from{transform:scaleX(1)}to{transform:scaleX(.22)}}</style>' +
+    side(false) + side(true) +
+    '<ellipse cx="30" cy="33" rx="2.4" ry="13" fill="#eaf8ff"/><path d="M29,21 Q25,13 21,12 M31,21 Q35,13 39,12" stroke="#eaf8ff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+}
+function snowButterfly(x, y, i, n) {
+  if (!stageEl) return;
+  var sz = Math.round(rnd(70, 150) * S), el = document.createElement("div");
+  el.style.cssText = "position:absolute;left:0;top:0;z-index:5;pointer-events:none;will-change:transform,opacity";
+  el.innerHTML = snowButterflySvg(sz);
+  var wings = el.querySelectorAll(".xm-wing"), speed = rnd(0.2, 0.34), start = -rnd(0, 0.4);
+  for (var w = 0; w < wings.length; w++) { wings[w].style.animationDuration = speed.toFixed(2) + "s"; wings[w].style.animationDelay = start.toFixed(2) + "s"; }
+  stageEl.appendChild(el);
+  // fan out in every direction, then drift upward, leaning toward the middle of the screen
+  var a = (i / n) * Math.PI * 2 + rnd(-0.3, 0.3), r = rnd(220, 520) * S;
+  var toMid = (W / 2 - x) * rnd(0.05, 0.45), rise = rnd(260, 620) * S;
+  var sway = rnd(30, 80) * S, phase = rnd(0, 6.28), life = rnd(3800, 5200), t0 = performance.now(), lastDust = 0, px = x;
+  (function fly(ts) {
+    if (window.__xmRun !== myRun) return;
+    var k = Math.max(0, Math.min(1, (ts - t0) / life)), burst = 1 - Math.pow(1 - Math.min(1, k * 2.2), 3);
+    var bx = x + Math.cos(a) * r * burst + toMid * k + Math.sin(k * 11 + phase) * sway * k;
+    var by = y + Math.sin(a) * r * 0.6 * burst - rise * k * k + Math.sin(k * 23 + phase) * 14 * S;
+    var tilt = Math.max(-35, Math.min(35, (bx - px) * 5));
+    px = bx;
+    el.style.transform = "translate(" + (bx - sz / 2).toFixed(1) + "px," + (by - sz / 2).toFixed(1) + "px) rotate(" + tilt.toFixed(1) + "deg) scale(" + Math.min(1, 0.2 + k * 6).toFixed(2) + ")";
+    el.style.opacity = k < 0.75 ? 1 : (1 - k) / 0.25;
+    if (ts - lastDust > 170 && k < 0.8) { lastDust = ts; snowDust(bx, by + sz * 0.2); }
+    if (k < 1) requestAnimationFrame(fly);
+    else if (el.parentNode) el.parentNode.removeChild(el);
+  })(t0);
+}
+function snowDust(x, y) {            // the sparkle trail behind a butterfly
+  if (!stageEl) return;
+  var d = document.createElement("div"), r = rnd(2, 4.5) * S;
+  d.style.cssText = "position:absolute;left:" + (x + rnd(-10, 10) * S).toFixed(1) + "px;top:" + y.toFixed(1) + "px;width:" + (2 * r).toFixed(1) + "px;height:" + (2 * r).toFixed(1) +
+    "px;border-radius:50%;background:#fff;box-shadow:0 0 " + (r * 3).toFixed(0) + "px #bfe6ff;transition:transform .9s ease-in,opacity .9s ease-in";
+  stageEl.appendChild(d);
+  window.setTimeout(function () { d.style.transform = "translateY(" + (40 * S).toFixed(0) + "px) scale(.2)"; d.style.opacity = 0; }, 30);
+  window.setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 950);
+}
+function runDreamball() {
+  runSnowball();
+  var hx = CAM.x * W, hy = CAM.y * H, n = 18;
+  setTimeout(function () {
+    for (var i = 0; i < n; i++) (function (i) { setTimeout(function () { snowButterfly(hx, hy, i, n); }, i * 55); })(i);
+    if (ac) [1568, 1976, 2349, 2637, 3136, 3951].forEach(function (f, i) { candyTick(now() + 0.12 + i * 0.13, f, 0.09, 0.5); });
+  }, 800);
+  return 7500;
+}
+
 // CANES: built-in candy sounds, timed to each cane hitting the ground
 var CANE_SOUND = 1.0;               // 0 to 1: how loud the landing / breaking sounds are (on top of VOLUME)
 var caneNoise = null, lastCaneSound = 0;
@@ -1228,7 +1286,7 @@ function playCmdSound() {
 }
 function go() {
   playCmdSound();
-  var holdMs = MODE === "plow" ? (PILE_ON ? runPlow() : 100) : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "blizzard" ? runBlizzard() : MODE === "snowball" ? runSnowball() : runSleigh(false);
+  var holdMs = MODE === "plow" ? (PILE_ON ? runPlow() : 100) : MODE === "tree" ? runTree(false) : MODE === "treeall" ? runTree(true) : MODE === "treeclear" ? runTreeClear() : MODE === "ornament" ? runOrnament() : MODE === "canes" ? runCanes() : MODE === "slay" ? runSleigh(true) : MODE === "snow" ? runSnow() : MODE === "blizzard" ? runBlizzard() : MODE === "snowball" ? runSnowball() : MODE === "dreamball" ? runDreamball() : runSleigh(false);
   if (PILE_ON && MODE !== "plow") {
     // too deep at the end of this run? the snowplow drives through before the screen clears
     setTimeout(function () {
@@ -1238,7 +1296,7 @@ function go() {
   } else finishRun(holdMs);
 }
 // picture and sound start together: wait (at most 0.9 s) until the audio engine is really running, plus the speaker delay it reports
-if (ac && /^(snow|blizzard|snowball|ornament|canes|slay|plow)$/.test(MODE)) {
+if (ac && /^(snow|blizzard|snowball|dreamball|ornament|canes|slay|plow)$/.test(MODE)) {
   var audioWait0 = Date.now();
   (function audioPoll() {
     if (ac.state === "running" && ac.currentTime > 0) {
